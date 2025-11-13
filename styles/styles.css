@@ -5,11 +5,11 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
   font-size: 16px;
-  box-sizing: border-box;
 }
 
 body {
@@ -34,6 +34,7 @@ a {
 /** Start of Desktop Section **/
 /** ************************ **/
 
+/* * Navigation section */
 /* Set up the navbar for the desktop */
 nav {
   display: flex;
@@ -55,12 +56,12 @@ nav ul li {
 }
 
 nav ul li:last-child {
-    padding-right: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 nav > a {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 /* Set up logo styles */
@@ -82,12 +83,176 @@ nav > a {
   font-weight: lighter;
   color: #aaa;
 }
+/* * End of Navigation section */
 
-/* Set up header area */
+/* * Header section */
+header {
+  display: flex;
+  align-items: center; /* align-items centers vertically */
+  /* justify-content: center; /* justify-content centers horizontally */
+  background-color: #d8d8d8;
+}
+
+.imgcontainer {
+  padding: 2rem 1.5rem 2rem 1.5rem;
+}
+
+header > img {
+  max-width: 100%;
+  height: auto;
+}
+
+header > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  height: 18rem;
+  padding: 0 1.5rem;
+}
+
+header > div > h1 {
+  font-size: xx-large;
+}
+
+header > div > h2 {
+  font-size: x-large;
+}
+
+header > div > a {
+  background-color: #484848;
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0; /* tb=8px lr=0 */
+  text-align: center;
+  color: #fff;
+}
 
 /* Hover effect for call to action link */
+header > div > a:hover {
+  color: red;
+  background-color: white;
+  transition: all 0.1s ease-out;
+}
+/* * End of Header section */
 
-/* Set up practice section */
+/* * Practice section */
+/* Left section */
+.practice {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+}
+
+.practice > .imgcontainer > img {
+  max-width: 100%;
+  height: auto;
+}
+
+.practice > .practice-text {
+  padding: 0 1.5rem;
+}
+
+.practice > .practice-text > h1 {
+  font-size: xx-large;
+  margin: 2rem 0 1.5rem 0;
+}
+
+.practice > .practice-text > p {
+  font-size: small;
+  font-weight: lighter;
+}
+
+.practice > .practice-text > p > span {
+  display: block;
+  padding: 2rem 0;
+}
+
+/* Right section */
+.events {
+  display: grid;
+  grid-template-rows: repeat(3, min-content);
+  border-left: 1px solid #e7e7e7;
+}
+
+.events .event-block {
+  display: grid;
+  grid-template-columns: 0.35fr 0.65fr;
+  border-top: 1px solid #e7e7e7;
+  border-bottom: 1px solid #e7e7e7;
+  align-items: center;
+}
+
+.events > .event-block > img {
+  max-width: 100%;
+  height: auto;
+  margin: 1rem;
+}
+
+.events > .event-block:first-child > img {
+  margin-top: 2rem;
+}
+
+.events > .event-block:last-child {
+  background-color: #d8d8d8;
+}
+
+.events > .event-block > div > h3 {
+  font-size: medium;
+}
+
+.events > .event-block > .event-text {
+  margin: 2rem;
+}
+
+.events > .event-block > .event-text > p,
+.events > .event-block > .event-text > a {
+  font-size: small;
+}
+
+.events > .event-block > .event-text > p {
+  margin: 0.5rem 0;
+}
+
+.events > .event-block > .event-text > a {
+  color: #3434c6;
+}
+/* *End of Practice section */
+
+/* *Learning section */
+/* *End of Learning section */
+
+/* *Thesis section */
+/* *End of Thesis section */
+
+/* * Footer section */
+footer {
+  grid-column: full-start / full-end;
+  display: flex;
+  flex-direction: row;
+  font-size: smaller;
+  border-top: 1px solid #e7e7e7;
+  justify-content: space-between;
+  padding: 1rem 0 2rem 0;
+  color: #8d8d8d;
+}
+
+footer > p {
+  margin-left: 1.5rem;
+}
+
+footer > ul {
+  list-style: none;
+  display: flex;
+}
+
+footer > ul > li {
+  margin-right: 1rem;
+}
+
+footer > ul > li:last-child {
+  margin-right: 1.5rem;
+}
+/* *End of Footer section */
 
 /* Hide events mobile */
 
