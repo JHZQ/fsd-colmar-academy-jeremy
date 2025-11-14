@@ -23,6 +23,7 @@ a {
   color: inherit;
 }
 
+/* Set the HTML body to divided into 2 columns of 60% and 40% */
 .container {
   display: grid;
   grid-template-columns: [full-start] 0.6fr [center-end center-start] 0.4fr [full-end]; /* start to center to end */
@@ -35,7 +36,7 @@ a {
 /** ************************ **/
 
 /* * Navigation section */
-/* Set up the navbar for the desktop */
+/* Set up navbar for desktop */
 nav {
   display: flex;
   grid-column: full-start / full-end; /* IMPORTANT: navbar uses 1fr of the screen */
@@ -43,7 +44,7 @@ nav {
   height: 4rem;
 }
 
-/* Set up navigation links' styles */
+/* Set up navigation links styles */
 nav ul {
   list-style: none;
   display: flex;
@@ -89,19 +90,22 @@ nav > a {
 header {
   display: flex;
   align-items: center; /* align-items centers vertically */
-  /* justify-content: center; /* justify-content centers horizontally */
+  justify-content: center; /* justify-content centers horizontally */
   background-color: #d8d8d8;
 }
 
+/* Change large images on left */
 .imgcontainer {
   padding: 2rem 1.5rem 2rem 1.5rem;
 }
 
+/* Change header image */
 header > img {
   max-width: 100%;
   height: auto;
 }
 
+/* Change right header */
 header > div {
   display: flex;
   flex-direction: column;
@@ -148,6 +152,7 @@ header > div > a:hover {
   height: auto;
 }
 
+/* Change practice text */
 .practice > .practice-text {
   padding: 0 1.5rem;
 }
@@ -219,9 +224,118 @@ header > div > a:hover {
 /* * End of Practice section */
 
 /* * Learning section */
+
+/* Allows the learning section to take up the full width of the page */
+.learning {
+  grid-column: full-start / full-end;
+  background-color: #e7e7e7;
+}
+
+/* Change learning h1 "Start learning" */
+.learning > h1 {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* Change learning grid that contains all learning cards */
+.learning-grid {
+  grid-column: full-start / full-end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 4.5rem 2rem;
+}
+
+/* Change learning card that contains image and description*/
+.learning-card {
+  display: flex;
+  flex-direction: column;
+  width: 30%;
+  box-shadow: 0 0.25rem 0.9375rem rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  margin-right: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Change learning image */
+.learning-image {
+  height: auto;
+  object-fit: cover;
+}
+
+/* Change all text elements inside learning details */
+.learning-details > * {
+  padding: 0 1rem;
+}
+
+.learning-card h1 {
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+  font-size: x-large;
+}
+
+.learning-card h2 {
+  padding-bottom: 0.5rem;
+  font-size: large;
+  font-weight: lighter;
+}
+
+.learning-card p {
+  padding-bottom: 1.5rem;
+  font-weight: lighter;
+}
+
 /* * End of Learning section */
 
 /* * Thesis section */
+
+/* Change header in thesis section */
+.thesis-header {
+  grid-column: full-start / full-end;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* Change thesis left section */
+.thesis-left {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.5rem 2rem 1.5rem;
+}
+
+/* Change thesis video */
+.vidcontainer > video {
+  width: 100%;
+  height: auto;
+  padding: 0 1.5rem 1.5rem 0rem;
+}
+
+/* Change thesis paragraph */
+.thesis-text > p {
+  padding-top: 0.5rem;
+}
+
+/* Change thesis right section */
+.thesis-right {
+  display: grid;
+  grid-template-rows: repeat(2, min-content);
+}
+
+.thesis-right .thesis-block {
+  display: grid;
+  grid-template-columns: 0.35fr 0.65fr;
+  align-items: center;
+}
+
+.thesis-right > .thesis-block:first-child {
+  background-color: #e7e7e7;
+}
+
+.thesis-block > img {
+  width: 100%;
+  padding: 1rem;
+}
+
 /* * End of Thesis section */
 
 /* * Footer section */
@@ -254,15 +368,13 @@ footer > ul > li:last-child {
 }
 /* *End of Footer section */
 
-/* Hide events mobile */
-
 /** ********************** **/
 /** End of Desktop Section **/
 
-/* TODO */
-
 /** Start of Mobile Section **/
 /** *********************** **/
+
+/* 1024x768 is the standard sizing */
 
 /* * Hide mobile specific CSS in desktop display */
 #nav-mobile,
@@ -371,17 +483,69 @@ footer > ul > li:last-child {
   /* * End of Practice section */
 
   /* * Learning section */
+
+  /* Change learning section to white */
+  .learning {
+    background-color: #fff;
+  }
+
+  /* Change learning card to display downwards in a column */
+  .learning-card {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    background-color: #e7e7e7;
+  }
+
+  .learning-grid {
+    padding: 0 1rem 0;
+  }
+
+  /* Hides all elements of learning card except h1 */
+  .learning-card img, .learning-details h2, .learning-details p{
+    display: none;
+  }
+
+  .learning-details {
+   padding: 1rem 0 1.5rem 0; 
+  }
   /* * End of Learning section */
 
   /* * Thesis section */
+
+  /* Hides all thesis section exccept video */
+  .thesis-left > .thesis-text, .thesis-right{
+    display: none;
+  }
+
+  /* Change thesis header */
+  .thesis-header {
+    padding: 2rem 0 1rem 0;
+  }
+
+  /* Allows thesis left to take full width for video */
+  .thesis-left {
+    grid-column: full-start / full-end;
+  }
+
+  /* Removes video padding to allow full width */
+  .thesis-left, .vidcontainer > video {
+    padding: 0;
+  }
   /* * End of Thesis section */
 
   /* * Footer section */
+
+  /* Change left footer text */
   footer {
     padding: 2.5rem 0 1rem 0;
     color: black;
+    border: none;
   }
 
+  /* Hides right footer text */
   footer > ul {
     display: none;
   }
