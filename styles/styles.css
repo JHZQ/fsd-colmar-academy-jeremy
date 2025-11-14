@@ -216,13 +216,13 @@ header > div > a:hover {
 .events > .event-block > .event-text > a {
   color: #3434c6;
 }
-/* *End of Practice section */
+/* * End of Practice section */
 
-/* *Learning section */
-/* *End of Learning section */
+/* * Learning section */
+/* * End of Learning section */
 
-/* *Thesis section */
-/* *End of Thesis section */
+/* * Thesis section */
+/* * End of Thesis section */
 
 /* * Footer section */
 footer {
@@ -264,8 +264,128 @@ footer > ul > li:last-child {
 /** Start of Mobile Section **/
 /** *********************** **/
 
+/* * Hide mobile specific CSS in desktop display */
+#nav-mobile,
+.events > .event-block > .event-img-mobile {
+  display: none;
+}
+
 /* if the width of screen is 640px and below (aka 40rem x 16px) */
 @media screen and (max-width: 40rem) {
+  /* * Navigation section */
+  nav,
+  .practice {
+    display: none;
+  }
+
+  #nav-mobile {
+    display: flex;
+    align-items: center;
+    height: 4rem;
+    grid-column: full-start / full-end;
+    justify-content: space-around;
+  }
+  /* * End of Navigation section */
+
+  /* * Header section */
+  header {
+    display: grid;
+    grid-column: full-start / full-end;
+  }
+
+  .imgcontainer {
+    padding: 0;
+  }
+
+  header > div {
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 2rem 1rem;
+  }
+
+  header > div > h1 {
+    padding: 2rem 0 2rem 0rem;
+  }
+
+  header > div > h2 {
+    font-weight: normal;
+    padding-bottom: 1.5rem;
+  }
+
+  header > div > a {
+    opacity: 0.5;
+  }
+  /* * End of Header section */
+
+  /* * Practice section */
+  .events {
+    display: grid;
+    grid-column: full-start / full-end;
+    border-left: none;
+  }
+
+  .events > .event-block {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1rem 2rem 1rem;
+    border: none;
+  }
+
+  .events > .event-block:first-child > img {
+    margin-top: 0;
+  }
+
+  .events > .event-block > .event-text {
+    width: 100%;
+    height: auto;
+    padding-left: 1rem;
+  }
+
+  .event-text > * {
+    padding: 0.25rem 0;
+  }
+
+  .events > .event-block > .event-text > h3 {
+    font-size: xx-large;
+  }
+
+  .events > .event-block > .event-text > p,
+  .events > .event-block > .event-text > a {
+    font-size: large;
+    font-weight: lighter;
+  }
+
+  .events > .event-block > img {
+    display: none;
+  }
+
+  .events > .event-block > .event-img-mobile {
+    display: block;
+  }
+
+  .events > .event-block:last-child {
+    background-color: #fff;
+    border-bottom: 1px solid #e7e7e7;
+  }
+  /* * End of Practice section */
+
+  /* * Learning section */
+  /* * End of Learning section */
+
+  /* * Thesis section */
+  /* * End of Thesis section */
+
+  /* * Footer section */
+  footer {
+    padding: 2.5rem 0 1rem 0;
+    color: black;
+  }
+
+  footer > ul {
+    display: none;
+  }
+  /* * End of Footer section */
 }
 
 /* *********************** */
